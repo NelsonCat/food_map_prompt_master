@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍜 美食地圖提示詞大師</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', '微軟正黑體', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .ip-presets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .ip-preset-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .ip-preset-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .ip-preset-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prompt-box {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .prompt-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .prompt-text {
+            line-height: 1.8;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #45a049;
+        }
+
+        .copy-btn.copied {
+            background: #2196F3;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .tips strong {
+            color: #856404;
+        }
+
+        .examples {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+        }
+
+        .examples p {
+            margin-bottom: 8px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍜 美食地圖提示詞大師</h1>
+            <p>輸入地點，一鍵生成 ChatGPT / Gemini 圖像提示詞</p>
+        </div>
+
+        <div class="content">
+            <div class="input-group">
+                <label>📍 地點名稱</label>
+                <input type="text" id="location" placeholder="例如：台北101、東京淺草、巴黎艾菲爾鐵塔..." />
+                <div class="examples">
+                    <p><strong>範例：</strong>台北西門町、京都清水寺、首爾明洞、香港旺角</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>🎨 視覺風格（選填）</label>
+                <select id="visualStyle">
+                    <option value="">預設風格</option>
+                    <option value="寫實攝影">寫實攝影風格</option>
+                    <option value="插畫">可愛插畫風格</option>
+                    <option value="水彩">水彩藝術風格</option>
+                    <option value="等角視圖">3D等角視圖</option>
+                    <option value="扁平化">扁平化設計</option>
+                    <option value="復古">復古海報風格</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>🎭 個人 IP 設定</label>
+                <div class="ip-presets">
+                    <button class="ip-preset-btn active" data-ip="">無 IP</button>
+                    <button class="ip-preset-btn" data-ip="可愛的貓咪吉祥物">貓咪IP</button>
+                    <button class="ip-preset-btn" data-ip="Q版熊貓角色">熊貓IP</button>
+                    <button class="ip-preset-btn" data-ip="戴廚師帽的小狐狸">廚師狐IP</button>
+                    <button class="ip-preset-btn" data-ip="拿著相機的機器人">攝影機器人</button>
+                </div>
+                <textarea id="customIP" rows="3" placeholder="或者自訂你的 IP 角色，例如：穿著和服的柴犬、戴墨鏡的鳳梨、會飛的壽司..."></textarea>
+            </div>
+
+            <button class="generate-btn" onclick="generatePrompt()">✨ 生成提示詞</button>
+
+            <div class="result-section" id="resultSection">
+                <div class="prompt-box">
+                    <div class="prompt-label">📋 中文提示詞（適合 ChatGPT / Gemini）</div>
+                    <div class="prompt-text" id="chinesePrompt"></div>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('chinese')">📋 複製中文提示詞</button>
+
+                <div class="prompt-box" style="margin-top: 20px;">
+                    <div class="prompt-label">📋 英文提示詞（進階版）</div>
+                    <div class="prompt-text" id="englishPrompt"></div>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('english')">📋 複製英文提示詞</button>
+            </div>
+
+            <div class="tips">
+                <strong>💡 使用提示：</strong><br>
+                1. 複製生成的提示詞後，直接貼到 ChatGPT、DALL-E 或 Gemini 的圖像生成功能<br>
+                2. 中文提示詞適合 ChatGPT 和 Gemini，英文提示詞效果通常更精確<br>
+                3. 可以在生成後微調提示詞，添加更多細節
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // IP預設按鈕切換
+        document.querySelectorAll('.ip-preset-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.ip-preset-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                if (this.dataset.ip) {
+                    document.getElementById('customIP').value = this.dataset.ip;
+                } else {
+                    document.getElementById('customIP').value = '';
+                }
+            });
+        });
+
+        // 當自訂IP輸入時，取消預設選擇
+        document.getElementById('customIP').addEventListener('input', function() {
+            if (this.value.trim() !== '') {
+                document.querySelectorAll('.ip-preset-btn').forEach(b => b.classList.remove('active'));
+            }
+        });
+
+        function generatePrompt() {
+            const location = document.getElementById('location').value.trim();
+            const visualStyle = document.getElementById('visualStyle').value;
+            const customIP = document.getElementById('customIP').value.trim();
+
+            if (!location) {
+                alert('請輸入地點名稱！');
+                return;
+            }
+
+            // 生成中文提示詞
+            let chinesePrompt = `創作一張美食地圖插圖，主題是「${location}」的特色美食`;
+            
+            if (customIP) {
+                chinesePrompt += `，圖中要有${customIP}作為主角`;
+            }
+            
+            chinesePrompt += `。畫面要包含：該地區的標誌性建築或地標作為背景，周圍展示當地最有名的美食（例如小吃、特色料理、甜點等），每種美食旁邊可以有可愛的標籤或說明`;
+            
+            if (visualStyle) {
+                chinesePrompt += `。整體採用${visualStyle}`;
+            }
+            
+            chinesePrompt += `。色彩豐富、構圖平衡、充滿食慾和旅遊氛圍，適合作為美食旅遊指南的封面圖。`;
+
+            // 生成英文提示詞
+            let englishPrompt = `Create a vibrant food map illustration featuring "${location}" local cuisine`;
+            
+            if (customIP) {
+                englishPrompt += `, with ${customIP} as the main character`;
+            }
+            
+            englishPrompt += `. The composition should include: iconic landmarks or architecture of the location in the background, surrounded by the area's most famous foods (such as street food, signature dishes, desserts, etc.), each food item labeled with cute tags or descriptions`;
+            
+            if (visualStyle) {
+                const styleMap = {
+                    '寫實攝影': 'realistic photography style',
+                    '插畫': 'cute illustration style',
+                    '水彩': 'watercolor art style',
+                    '等角視圖': '3D isometric view',
+                    '扁平化': 'flat design style',
+                    '復古': 'vintage poster style'
+                };
+                englishPrompt += `. Use ${styleMap[visualStyle] || visualStyle}`;
+            }
+            
+            englishPrompt += `. Rich colors, balanced composition, appetizing and travel-inspiring atmosphere, suitable as a cover image for a food travel guide. High quality, detailed, 4K resolution.`;
+
+            // 顯示結果
+            document.getElementById('chinesePrompt').textContent = chinesePrompt;
+            document.getElementById('englishPrompt').textContent = englishPrompt;
+            document.getElementById('resultSection').classList.add('show');
+
+            // 平滑滾動到結果區域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyPrompt(type) {
+            const promptText = type === 'chinese' 
+                ? document.getElementById('chinesePrompt').textContent 
+                : document.getElementById('englishPrompt').textContent;
+            
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btns = document.querySelectorAll('.copy-btn');
+                const btn = type === 'chinese' ? btns[0] : btns[1];
+                const originalText = btn.textContent;
+                btn.textContent = '✅ 已複製！';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                alert('複製失敗，請手動複製文字');
+            });
+        }
+
+        // Enter鍵快速生成
+        document.getElementById('location').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generatePrompt();
+            }
+        });
+    </script>
+</body>
+</html>
