@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An intelligent AI prompt generator for creating stunning food map illustrations. Perfect for ChatGPT, DALL-E, Midjourney, and Gemini.">
+    <meta name="keywords" content="AI, prompt generator, food map, ChatGPT, DALL-E, Gemini, illustration">
+    <meta name="author" content="Food Map Prompt Master">
+    <title>Food Map Prompt Master | AI提示詞生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', '微軟正黑體', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .features {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            background: #f8f9ff;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 80px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .demo-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .demo-preview h3 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .example-item {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            background: #f8f9ff;
+            padding: 80px 20px;
+        }
+
+        .tech-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .tech-badge {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: white;
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                🍜 Food Map Prompt Master
+            </div>
+            <div class="nav-links">
+                <a href="#features">✨ Features</a>
+                <a href="#demo">🎬 Demo</a>
+                <a href="https://github.com/your-username/food-map-prompt-master" target="_blank">
+                    💻 GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🍜 Create Stunning Food Maps with AI</h1>
+            <p>Transform any location into beautiful food map illustrations in seconds. Perfect for ChatGPT, DALL-E, Midjourney, and Gemini.</p>
+            
+            <div class="cta-buttons">
+                <a href="food_map_prompt_master.html" class="btn btn-primary">
+                    🚀 Launch Tool
+                </a>
+                <a href="https://github.com/your-username/food-map-prompt-master" target="_blank" class="btn btn-secondary">
+                    ⭐ Star on GitHub
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free & Open Source</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">6+</span>
+                    <span class="stat-label">Visual Styles</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Dependencies</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">🌟 Powerful Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Location-Based Generation</h3>
+                    <p>Enter any location worldwide and instantly generate optimized AI prompts for stunning food map illustrations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Multiple Visual Styles</h3>
+                    <p>Choose from 6+ professional art styles including realistic photography, watercolor, isometric 3D, and more.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Custom IP Characters</h3>
+                    <p>Add your brand mascot or custom character to the food maps. Perfect for personal branding and unique designs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Bilingual Prompts</h3>
+                    <p>Generates both Chinese and English prompts for maximum compatibility with all AI image generators.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Pure HTML/CSS/JavaScript with zero dependencies. Works instantly on any device without installation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Fully Responsive</h3>
+                    <p>Seamlessly works on desktop, tablet, and mobile devices. Create prompts anywhere, anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section" id="demo">
+        <div class="demo-container">
+            <h2 class="section-title">🎬 How It Works</h2>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">Generate professional AI prompts in 3 simple steps</p>
+
+            <div class="demo-preview">
+                <h3>📝 Example: Tokyo Asakusa Food Map</h3>
+                
+                <div class="example-grid">
+                    <div class="example-item">
+                        <strong>Step 1: Location</strong>
+                        Tokyo Asakusa
+                    </div>
+                    <div class="example-item">
+                        <strong>Step 2: Style</strong>
+                        Cute Illustration
+                    </div>
+                    <div class="example-item">
+                        <strong>Step 3: IP Character</strong>
+                        Cat Mascot
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 25px; background: #fff3cd; border-radius: 10px; text-align: left;">
+                    <strong style="color: #856404; font-size: 1.2em;">✨ Generated Prompt:</strong>
+                    <p style="color: #333; margin-top: 15px; line-height: 1.8;">
+                        "Create a vibrant food map illustration featuring Tokyo Asakusa local cuisine, with an adorable cat mascot as the main character. The composition should include: Senso-ji Temple in the background, surrounded by takoyaki, ramen, tempura, and matcha desserts, each labeled with cute tags. Use cute illustration style. Rich colors, balanced composition..."
+                    </p>
+                </div>
+
+                <a href="food_map_prompt_master.html" class="btn btn-primary" style="margin-top: 30px;">
+                    🎨 Try It Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack">
+        <div class="tech-container">
+            <h2 class="section-title">🛠️ Built With Modern Web Technologies</h2>
+            <p style="font-size: 1.2em; color: #666; margin-bottom: 20px;">
+                Zero dependencies, maximum performance
+            </p>
+            
+            <div class="tech-badges">
+                <div class="tech-badge">HTML5</div>
+                <div class="tech-badge">CSS3</div>
+                <div class="tech-badge">Vanilla JavaScript</div>
+                <div class="tech-badge">Responsive Design</div>
+                <div class="tech-badge">Clipboard API</div>
+            </div>
+
+            <p style="margin-top: 40px; color: #666; font-size: 1.1em;">
+                Compatible with all modern browsers • No installation required • Works offline
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🍜 Food Map Prompt Master</h3>
+                <p>An intelligent AI prompt generator for creating stunning food map illustrations. Free, open source, and built with love for the AI art community.</p>
+                <div class="social-links">
+                    <a href="https://github.com/your-username/food-map-prompt-master" target="_blank" title="GitHub">💻</a>
+                    <a href="#" target="_blank" title="Twitter">🐦</a>
+                    <a href="#" target="_blank" title="Discord">💬</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="food_map_prompt_master.html">Launch Tool</a>
+                <a href="https://github.com/your-username/food-map-prompt-master" target="_blank">GitHub Repository</a>
+                <a href="https://github.com/your-username/food-map-prompt-master/issues" target="_blank">Report Issues</a>
+                <a href="https://github.com/your-username/food-map-prompt-master/discussions" target="_blank">Discussions</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="https://github.com/your-username/food-map-prompt-master#readme" target="_blank">Documentation</a>
+                <a href="https://chat.openai.com" target="_blank">ChatGPT</a>
+                <a href="https://gemini.google.com" target="_blank">Google Gemini</a>
+                <a href="https://www.midjourney.com" target="_blank">Midjourney</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>License</h3>
+                <p>This project is dedicated to the public domain under CC0 1.0 Universal.</p>
+                <p style="margin-top: 15px;">Free to use, modify, and distribute without any restrictions.</p>
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">Learn about CC0</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Made with ❤️ by the AI Art Community | © 2026 Food Map Prompt Master</p>
+            <p style="margin-top: 10px;">No copyright restrictions • Do whatever you want with this code</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .demo-preview, .tech-badge').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
